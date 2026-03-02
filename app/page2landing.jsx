@@ -1,409 +1,422 @@
-// "use client";
-
-
-// import React, { useEffect, useRef } from 'react';
-// import { BrainCircuit, ArrowRight, Zap, BookOpen, Target } from 'lucide-react';
-// import Link from 'next/link';
-
-// // Helper function to create a particle for the background animation
-// const createParticle = (canvas) => {
-//     const size = Math.random() * 1.5 + 1;
-//     return {
-//         x: Math.random() * canvas.width,
-//         y: Math.random() * canvas.height,
-//         vx: Math.random() * 0.3 - 0.15,
-//         vy: Math.random() * 0.3 - 0.15,
-//         size: size,
-//         maxSize: size * 1.5,
-//         minSize: size * 0.5,
-//         growing: true,
-//     };
-// };
-
-// // Background Canvas Animation Component
-// const AnimatedBackground = () => {
-//     const canvasRef = useRef(null);
-//     const particlesRef = useRef([]);
-
-//     useEffect(() => {
-//         const canvas = canvasRef.current;
-//         if (!canvas) return;
-//         const ctx = canvas.getContext('2d');
-//         let animationFrameId;
-
-//         const resizeCanvas = () => {
-//             canvas.width = window.innerWidth;
-//             canvas.height = window.innerHeight;
-            
-//             // Re-initialize particles on resize for responsiveness
-//             particlesRef.current = [];
-//             const particleCount = Math.floor((canvas.width * canvas.height) / 20000); // Adjust density based on screen size
-//             for (let i = 0; i < Math.max(50, particleCount); i++) { 
-//                 particlesRef.current.push(createParticle(canvas));
-//             }
-//         };
-
-//         const animate = () => {
-//             ctx.clearRect(0, 0, canvas.width, canvas.height);
-//             const particles = particlesRef.current;
-
-//             // Update and draw pulsating particles
-//             particles.forEach(p => {
-//                 p.x += p.vx;
-//                 p.y += p.vy;
-
-//                 if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
-//                 if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
-
-//                 if (p.growing) {
-//                     p.size += 0.02;
-//                     if (p.size >= p.maxSize) p.growing = false;
-//                 } else {
-//                     p.size -= 0.02;
-//                     if (p.size <= p.minSize) p.growing = true;
-//                 }
-
-//                 ctx.beginPath();
-//                 ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-//                 ctx.fillStyle = 'rgba(59, 130, 246, 0.5)'; // A professional blue color
-//                 ctx.fill();
-//             });
-
-//             // Draw subtle connection lines between nearby particles
-//             ctx.strokeStyle = 'rgba(59, 130, 246, 0.1)';
-//             ctx.lineWidth = 0.5;
-//             for (let i = 0; i < particles.length; i++) {
-//                 for (let j = i + 1; j < particles.length; j++) {
-//                     const dx = particles[i].x - particles[j].x;
-//                     const dy = particles[i].y - particles[j].y;
-//                     const distance = Math.sqrt(dx * dx + dy * dy);
-
-//                     if (distance < 180) { // Connection distance
-//                         ctx.beginPath();
-//                         ctx.moveTo(particles[i].x, particles[i].y);
-//                         ctx.lineTo(particles[j].x, particles[j].y);
-//                         ctx.stroke();
-//                     }
-//                 }
-//             }
-
-//             animationFrameId = requestAnimationFrame(animate);
-//         };
-
-//         window.addEventListener('resize', resizeCanvas);
-//         resizeCanvas();
-//         animate();
-
-//         return () => {
-//             window.removeEventListener('resize', resizeCanvas);
-//             cancelAnimationFrame(animationFrameId);
-//         };
-//     }, []);
-
-//     return <canvas ref={canvasRef} className="absolute top-0 left-0 w-full h-full -z-10" />;
-// };
-
-
-// // Main Page Component
-// export default function Landingpage() {
-//     const handleExploreClick = () => {
-//         // This would typically navigate to another page in a real Next.js app
-//         // For example, using Next's router: router.push('/dashboard')
-//         console.log("Navigating to the main app...");
-//     };
-
-//     return (
-//         <div className="relative flex flex-col items-center justify-center min-h-screen w-full bg-gray-50 text-gray-800 overflow-hidden font-sans">
-//             <AnimatedBackground />
-
-//             <main className="relative z-10 flex flex-col items-center justify-center w-full max-w-4xl px-4 text-center">
-//                 <div className="w-full p-8 md:p-12 bg-white/60 backdrop-blur-lg border border-gray-200/80 rounded-2xl shadow-xl shadow-gray-300/30">
-                    
-//                     <div className="flex justify-center mb-6">
-//                         <BrainCircuit className="w-16 h-16 text-blue-500" strokeWidth={1.5} />
-//                     </div>
-
-//                     <h1 className="text-4xl md:text-6xl font-bold tracking-tight bg-gradient-to-br from-gray-900 to-gray-600 bg-clip-text text-transparent mb-4">
-//                         Unlock Your Potential
-//                     </h1>
-
-//                     <p className="max-w-2xl mx-auto mb-10 text-lg text-gray-600 md:text-xl">
-//                         Our AI crafts personalized learning journeys from any topic. Go from curious to capable, faster than ever before.
-//                     </p>
-
-//                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 mb-12 max-w-3xl mx-auto text-left">
-//                         <div className="flex items-start space-x-4">
-//                             <div className="flex-shrink-0 p-2 bg-blue-100 rounded-full">
-//                                 <Zap className="w-6 h-6 text-blue-600" />
-//                             </div>
-//                             <div>
-//                                 <h3 className="font-semibold text-gray-800">Dynamic Curriculum</h3>
-//                                 <p className="text-gray-500 text-sm">Instantly generate structured courses on any subject.</p>
-//                             </div>
-//                         </div>
-//                         <div className="flex items-start space-x-4">
-//                             <div className="flex-shrink-0 p-2 bg-blue-100 rounded-full">
-//                                 <BookOpen className="w-6 h-6 text-blue-600" />
-//                             </div>
-//                             <div>
-//                                 <h3 className="font-semibold text-gray-800">Interactive Modules</h3>
-//                                 <p className="text-gray-500 text-sm">Engage with content that adapts to your learning style.</p>
-//                             </div>
-//                         </div>
-//                         <div className="flex items-start space-x-4">
-//                             <div className="flex-shrink-0 p-2 bg-blue-100 rounded-full">
-//                                 <Target className="w-6 h-6 text-blue-600" />
-//                             </div>
-//                             <div>
-//                                 <h3 className="font-semibold text-gray-800">Personalized Paths</h3>
-//                                 <p className="text-gray-500 text-sm">Follow a learning roadmap built specifically for your goals.</p>
-//                             </div>
-//                         </div>
-//                     </div>
-
-//                     <div className="flex justify-center">
-//                         <Link href="/workspace">
-//                          <button
-//                             onClick={handleExploreClick}
-//                             className="flex items-center justify-center w-full sm:w-auto px-10 py-4 font-semibold text-white transition-all duration-300 ease-in-out rounded-full bg-gradient-to-br from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 focus:outline-none focus:ring-4 focus:ring-blue-300/50 transform hover:scale-105 shadow-lg hover:shadow-xl shadow-blue-500/20 cursor-pointer"
-//                         >
-//                             Explore & Learn
-//                             <ArrowRight className="w-5 h-5 ml-3" />
-//                         </button>
-//                         </Link>
-//                     </div>
-//                 </div>
-
-//                 <footer className="mt-12 text-center">
-//                     <p className="text-sm text-gray-500">Powered by cutting-edge AI technology.</p>
-//                 </footer>
-//             </main>
-//         </div>
-//     );
-// }
-
-
 "use client";
-import logo from '../public/logo.svg'
-import React, { useEffect, useRef } from 'react';
-import { BrainCircuit, ArrowRight, Zap, Youtube, Target, BookOpen, Bot } from 'lucide-react';
+
+import React, { useEffect, useRef, useState } from 'react';
+import { 
+  BrainCircuit, ArrowRight, Zap, Youtube, Target, BookOpen, 
+  Bot, Sparkles, TrendingUp, Users, CheckCircle2, Star,
+  Play, ChevronRight, Menu, X
+} from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
+import logo from '../public/logo.svg';
 
-// Background Canvas Animation Component - Themed for Dark UI
+// ============================================
+// 🎨 ANIMATED BACKGROUND - OPTIMIZED
+// ============================================
 const AnimatedBackground = () => {
-    const canvasRef = useRef(null);
-    const particlesRef = useRef([]);
+  const canvasRef = useRef(null);
+  const particlesRef = useRef([]);
+  const mouseRef = useRef({ x: 0, y: 0 });
 
-    useEffect(() => {
-        const canvas = canvasRef.current;
-        if (!canvas) return;
-        const ctx = canvas.getContext('2d');
-        let animationFrameId;
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    
+    const ctx = canvas.getContext('2d', { alpha: true });
+    let animationFrameId;
 
-        const resizeCanvas = () => {
-            canvas.width = window.innerWidth;
-            canvas.height = document.documentElement.scrollHeight; // Cover full page height
-            
-            particlesRef.current = [];
-            const particleCount = Math.floor((canvas.width * canvas.height) / 25000);
-            for (let i = 0; i < Math.max(70, particleCount); i++) { 
-                particlesRef.current.push(createParticle(canvas));
-            }
-        };
+    const resizeCanvas = () => {
+      canvas.width = window.innerWidth;
+      canvas.height = Math.max(document.documentElement.scrollHeight, window.innerHeight);
+      
+      particlesRef.current = [];
+      const particleCount = Math.min(80, Math.floor((canvas.width * canvas.height) / 20000));
+      
+      for (let i = 0; i < particleCount; i++) {
+        particlesRef.current.push(createParticle(canvas));
+      }
+    };
 
-        const createParticle = (canvas) => {
-            const size = Math.random() * 1.5 + 1;
-            return {
-                x: Math.random() * canvas.width,
-                y: Math.random() * canvas.height,
-                vx: Math.random() * 0.2 - 0.1,
-                vy: Math.random() * 0.2 - 0.1,
-                size: size,
-                maxSize: size * 1.5,
-                minSize: size * 0.5,
-                growing: true,
-            };
-        };
+    const createParticle = (canvas) => {
+      const size = Math.random() * 2 + 0.5;
+      return {
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        vx: (Math.random() - 0.5) * 0.3,
+        vy: (Math.random() - 0.5) * 0.3,
+        size: size,
+        opacity: Math.random() * 0.5 + 0.2,
+      };
+    };
 
-        const animate = () => {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            const particles = particlesRef.current;
+    const animate = () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const particles = particlesRef.current;
 
-            particles.forEach(p => {
-                p.x += p.vx;
-                p.y += p.vy;
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
 
-                if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
-                if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+        if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
 
-                if (p.growing) {
-                    p.size += 0.015;
-                    if (p.size >= p.maxSize) p.growing = false;
-                } else {
-                    p.size -= 0.015;
-                    if (p.size <= p.minSize) p.growing = true;
-                }
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(99, 102, 241, ${p.opacity})`;
+        ctx.fill();
+      });
 
-                ctx.beginPath();
-                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-                ctx.fillStyle = 'rgba(45, 212, 191, 0.4)'; // Teal color for particles
-                ctx.fill();
-            });
+      // Connection lines
+      ctx.strokeStyle = 'rgba(99, 102, 241, 0.1)';
+      ctx.lineWidth = 1;
+      
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const distance = Math.sqrt(dx * dx + dy * dy);
 
-            ctx.strokeStyle = 'rgba(45, 212, 191, 0.08)';
-            ctx.lineWidth = 0.5;
-            for (let i = 0; i < particles.length; i++) {
-                for (let j = i + 1; j < particles.length; j++) {
-                    const dx = particles[i].x - particles[j].x;
-                    const dy = particles[i].y - particles[j].y;
-                    const distance = Math.sqrt(dx * dx + dy * dy);
+          if (distance < 120) {
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.globalAlpha = (1 - distance / 120) * 0.5;
+            ctx.stroke();
+            ctx.globalAlpha = 1;
+          }
+        }
+      }
 
-                    if (distance < 150) {
-                        ctx.beginPath();
-                        ctx.moveTo(particles[i].x, particles[i].y);
-                        ctx.lineTo(particles[j].x, particles[j].y);
-                        ctx.stroke();
-                    }
-                }
-            }
+      animationFrameId = requestAnimationFrame(animate);
+    };
 
-            animationFrameId = requestAnimationFrame(animate);
-        };
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+    animate();
 
-        window.addEventListener('resize', resizeCanvas);
-        resizeCanvas();
-        // A slight delay to ensure the page layout is settled before getting scrollHeight
-        setTimeout(resizeCanvas, 100); 
-        animate();
+    return () => {
+      window.removeEventListener('resize', resizeCanvas);
+      cancelAnimationFrame(animationFrameId);
+    };
+  }, []);
 
-        return () => {
-            window.removeEventListener('resize', resizeCanvas);
-            cancelAnimationFrame(animationFrameId);
-        };
-    }, []);
-
-    return <canvas ref={canvasRef} className="absolute top-0 left-0 w-full h-full -z-10" />;
+  return (
+    <canvas 
+      ref={canvasRef} 
+      className="fixed top-0 left-0 w-full h-full pointer-events-none"
+      style={{ zIndex: 0 }}
+    />
+  );
 };
 
-// Main Page Component
-export default function Landingpage() {
-    const features = [
-        {
-            icon: <Zap className="w-8 h-8 text-teal-300" />,
-            title: "Instant Course Generation",
-            description: "Just provide a topic, and our AI builds a complete, structured curriculum in seconds."
-        },
-        {
-            icon: <Youtube className="w-8 h-8 text-teal-300" />,
-            title: "Integrated Video Content",
-            description: "Each chapter is enriched with relevant, hand-picked YouTube videos to enhance learning."
-        },
-        {
-            icon: <BookOpen className="w-8 h-8 text-teal-300" />,
-            title: "In-Depth Written Material",
-            description: "Comprehensive, AI-generated text content for every topic, formatted for readability."
-        },
-        {
-            icon: <Target className="w-8 h-8 text-teal-300" />,
-            title: "Personalized Learning Paths",
-            description: "Follow a learning roadmap that is dynamically built specifically for your goals."
-        }
-    ];
-
-    return (
-        <div className="relative flex flex-col items-center min-h-screen w-full bg-slate-900 text-gray-200 overflow-x-hidden font-sans">
-            <AnimatedBackground />
-            
-            <header className="relative z-10 w-full p-4 flex justify-between items-center max-w-7xl mx-auto">
-                <div className="flex items-center gap-2">
-                    {/* <BrainCircuit className="w-8 h-8 text-teal-400" /> */}
-                    <Image src={logo} alt='Image' width={150} height={150} />
-                    
-                </div>
-                <Link href="/workspace">
-                    <button className="px-4 py-2 text-sm font-medium text-white bg-slate-800/80 border border-slate-700 rounded-lg hover:bg-slate-700 transition-colors">
-                        Go to App
-                    </button>
-                </Link>
-            </header>
-
-            <main className="relative z-10 flex flex-col items-center justify-center w-full max-w-5xl px-4 text-center flex-grow pt-16 pb-24">
-                
-                <div className="flex justify-center mb-6">
-                    <Bot className="w-20 h-20 text-teal-400" strokeWidth={1.5} />
-                </div>
-
-                <h1 className="text-4xl md:text-6xl font-bold tracking-tight bg-gradient-to-br from-white to-gray-400 bg-clip-text text-transparent mb-6">
-                    The Future of Learning, <br/> Generated by AI
-                </h1>
-
-                <p className="max-w-3xl mx-auto mb-12 text-lg text-gray-400 md:text-xl">
-                    Turn any topic into a comprehensive course, complete with structured chapters, written content, and integrated YouTube videos. Your personalized learning journey starts here.
-                </p>
-
-                <Link href="/workspace">
-                   <button
-                        className="flex items-center justify-center w-full sm:w-auto px-10 py-4 font-semibold text-white transition-all duration-300 ease-in-out rounded-full bg-gradient-to-br from-teal-500 to-cyan-500 hover:from-teal-600 hover:to-cyan-600 focus:outline-none focus:ring-4 focus:ring-teal-300/50 transform hover:scale-105 shadow-lg hover:shadow-xl shadow-teal-500/20 cursor-pointer"
-                    >
-                        Start Learning for Free
-                        <ArrowRight className="w-5 h-5 ml-3" />
-                    </button>
-                </Link>
-            </main>
-
-            {/* How It Works Section */}
-            <section className="relative z-10 w-full max-w-5xl mx-auto px-4 py-24">
-                <h2 className="text-3xl font-bold text-center text-white mb-12">How It Works</h2>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
-                    <div className="flex flex-col items-center p-6 bg-slate-800/50 border border-slate-700 rounded-xl">
-                        <div className="p-4 mb-4 bg-teal-500/20 rounded-full"><span className="text-2xl font-bold text-teal-300">1</span></div>
-                        <h3 className="text-xl font-semibold text-white mb-2">Provide a Topic</h3>
-                        <p className="text-gray-400">Enter any subject you're curious about, from "Quantum Computing" to "Italian Cooking".</p>
-                    </div>
-                    <div className="flex flex-col items-center p-6 bg-slate-800/50 border border-slate-700 rounded-xl">
-                        <div className="p-4 mb-4 bg-teal-500/20 rounded-full"><span className="text-2xl font-bold text-teal-300">2</span></div>
-                        <h3 className="text-xl font-semibold text-white mb-2">AI Generates Course</h3>
-                        <p className="text-gray-400">Our AI instantly structures chapters, writes content, and finds relevant videos.</p>
-                    </div>
-                    <div className="flex flex-col items-center p-6 bg-slate-800/50 border border-slate-700 rounded-xl">
-                        <div className="p-4 mb-4 bg-teal-500/20 rounded-full"><span className="text-2xl font-bold text-teal-300">3</span></div>
-                        <h3 className="text-xl font-semibold text-white mb-2">Start Learning</h3>
-                        <p className="text-gray-400">Dive into your personalized course and track your progress through interactive modules.</p>
-                    </div>
-                </div>
-            </section>
-
-            {/* Features Section */}
-            <section className="relative z-10 w-full max-w-7xl mx-auto px-4 py-24">
-                 <h2 className="text-3xl font-bold text-center text-white mb-16">Everything You Need to Master a New Skill</h2>
-                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-                    {features.map((feature, index) => (
-                        <div key={index} className="p-6 bg-slate-800/50 border border-slate-700 rounded-xl flex flex-col items-start hover:border-teal-400/50 transition-colors">
-                            <div className="p-3 mb-4 bg-slate-700/80 rounded-lg">
-                                {feature.icon}
-                            </div>
-                            <h3 className="text-xl font-semibold text-white mb-2">{feature.title}</h3>
-                            <p className="text-gray-400 text-left">{feature.description}</p>
-                        </div>
-                    ))}
-                 </div>
-            </section>
-
-            <footer className="relative z-10 w-full border-t border-slate-800 mt-24">
-                <div className="max-w-7xl mx-auto px-4 py-8 flex flex-col md:flex-row justify-between items-center text-center md:text-left">
-                    <div className="mb-4 md:mb-0">
-                        <p className="text-gray-400">&copy; {new Date().getFullYear()} Course-AI. All rights reserved.</p>
-                        <p className="text-sm text-gray-500">Powered by cutting-edge AI technology.</p>
-                    </div>
-                    <div className="flex space-x-6">
-                        <Link href="#" className="text-gray-400 hover:text-white transition-colors">About</Link>
-                        <Link href="#" className="text-gray-400 hover:text-white transition-colors">Contact</Link>
-                        <Link href="#" className="text-gray-400 hover:text-white transition-colors">Privacy Policy</Link>
-                    </div>
-                </div>
-            </footer>
+// ============================================
+// 🎯 FEATURE CARD COMPONENT
+// ============================================
+const FeatureCard = ({ icon, title, description, delay = 0 }) => {
+  return (
+    <div 
+      className="group relative p-6 rounded-2xl bg-white/5 backdrop-blur-sm border border-white/10 hover:border-indigo-500/50 transition-all duration-300 hover-lift"
+      style={{ animationDelay: `${delay}ms` }}
+    >
+      <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/10 to-purple-500/10 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+      
+      <div className="relative z-10">
+        <div className="w-12 h-12 rounded-xl bg-indigo-500/20 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+          {icon}
         </div>
-    );
-}
+        <h3 className="text-xl font-semibold text-white mb-2">{title}</h3>
+        <p className="text-gray-400 leading-relaxed">{description}</p>
+      </div>
+    </div>
+  );
+};
 
+// ============================================
+// 🎯 STAT CARD COMPONENT
+// ============================================
+const StatCard = ({ value, label, icon }) => {
+  return (
+    <div className="text-center p-6 rounded-xl bg-white/5 backdrop-blur-sm border border-white/10">
+      <div className="flex justify-center mb-2">{icon}</div>
+      <div className="text-3xl font-bold text-white mb-1">{value}</div>
+      <div className="text-sm text-gray-400">{label}</div>
+    </div>
+  );
+};
+
+// ============================================
+// 🎯 MAIN LANDING PAGE
+// ============================================
+export default function Landingpage() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const features = [
+    {
+      icon: <Zap className="w-6 h-6 text-indigo-400" />,
+      title: "Instant Course Generation",
+      description: "Transform any topic into a structured curriculum in seconds with AI-powered content generation.",
+      delay: 0
+    },
+    {
+      icon: <Youtube className="w-6 h-6 text-indigo-400" />,
+      title: "Integrated Video Content",
+      description: "Each chapter includes curated YouTube videos to enhance your learning experience.",
+      delay: 100
+    },
+    {
+      icon: <BookOpen className="w-6 h-6 text-indigo-400" />,
+      title: "Comprehensive Material",
+      description: "AI-generated text content for every topic, formatted for maximum readability.",
+      delay: 200
+    },
+    {
+      icon: <Target className="w-6 h-6 text-indigo-400" />,
+      title: "Personalized Paths",
+      description: "Follow a learning roadmap dynamically built for your specific goals.",
+      delay: 300
+    }
+  ];
+
+  const steps = [
+    {
+      number: "01",
+      title: "Choose Your Topic",
+      description: "Enter any subject you want to master, from quantum physics to digital marketing."
+    },
+    {
+      number: "02",
+      title: "AI Generates Course",
+      description: "Our AI structures chapters, writes content, and curates relevant learning resources."
+    },
+    {
+      number: "03",
+      title: "Start Learning",
+      description: "Dive into your personalized course and track progress through interactive modules."
+    }
+  ];
+
+  return (
+    <div className="relative min-h-screen w-full bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 text-gray-200 overflow-x-hidden">
+      <AnimatedBackground />
+      
+      {/* ============================================
+          NAVIGATION HEADER
+          ============================================ */}
+      <header className="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-slate-950/80 border-b border-white/10">
+        <nav className="container-responsive py-4">
+          <div className="flex justify-between items-center">
+            {/* Logo */}
+            <Link href="/" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
+              <Image src={logo} alt='Course AI Logo' width={140} height={40} priority />
+            </Link>
+            
+            {/* Desktop Navigation */}
+            <div className="hidden md:flex items-center gap-8">
+              <Link href="#features" className="text-sm text-gray-300 hover:text-white transition-colors">
+                Features
+              </Link>
+              <Link href="#how-it-works" className="text-sm text-gray-300 hover:text-white transition-colors">
+                How It Works
+              </Link>
+              <Link href="/workspace">
+                <button className="px-6 py-2.5 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-500 rounded-full transition-all duration-300 hover-scale">
+                  Get Started
+                </button>
+              </Link>
+            </div>
+            
+            {/* Mobile Menu Button */}
+            <button 
+              className="md:hidden p-2 text-gray-300 hover:text-white"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            >
+              {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            </button>
+          </div>
+          
+          {/* Mobile Menu */}
+          {mobileMenuOpen && (
+            <div className="md:hidden mt-4 py-4 border-t border-white/10 animate-slide-down">
+              <div className="flex flex-col gap-4">
+                <Link href="#features" className="text-gray-300 hover:text-white transition-colors">
+                  Features
+                </Link>
+                <Link href="#how-it-works" className="text-gray-300 hover:text-white transition-colors">
+                  How It Works
+                </Link>
+                <Link href="/workspace">
+                  <button className="w-full px-6 py-2.5 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-500 rounded-full transition-colors">
+                    Get Started
+                  </button>
+                </Link>
+              </div>
+            </div>
+          )}
+        </nav>
+      </header>
+
+      {/* ============================================
+          HERO SECTION
+          ============================================ */}
+      <section className="relative pt-32 pb-20 md:pt-40 md:pb-32">
+        <div className="container-responsive">
+          <div className="max-w-4xl mx-auto text-center">
+            {/* Badge */}
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-500/10 border border-indigo-500/20 mb-8 animate-fade-in">
+              <Sparkles className="w-4 h-4 text-indigo-400" />
+              <span className="text-sm text-indigo-300 font-medium">AI-Powered Learning Platform</span>
+            </div>
+            
+            {/* Main Heading */}
+            <h1 className="text-5xl md:text-7xl font-bold mb-6 animate-slide-up">
+              <span className="bg-gradient-to-r from-white via-indigo-200 to-white bg-clip-text text-transparent">
+                Learn Anything,
+              </span>
+              <br />
+              <span className="bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent">
+                Powered by AI
+              </span>
+            </h1>
+            
+            {/* Subtitle */}
+            <p className="text-xl md:text-2xl text-gray-400 mb-12 max-w-3xl mx-auto leading-relaxed animate-slide-up" style={{ animationDelay: '100ms' }}>
+              Transform any topic into a comprehensive course with structured chapters, 
+              written content, and curated videos. Your personalized learning journey starts here.
+            </p>
+            
+            {/* CTA Buttons */}
+            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center animate-slide-up" style={{ animationDelay: '200ms' }}>
+              <Link href="/workspace">
+                <button className="group px-8 py-4 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-semibold rounded-full transition-all duration-300 hover-scale flex items-center gap-2 shadow-lg shadow-indigo-500/25">
+                  Start Learning Free
+                  <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                </button>
+              </Link>
+              <button className="px-8 py-4 bg-white/5 hover:bg-white/10 backdrop-blur-sm border border-white/10 hover:border-white/20 text-white font-semibold rounded-full transition-all duration-300 flex items-center gap-2">
+                <Play className="w-5 h-5" />
+                Watch Demo
+              </button>
+            </div>
+            
+            {/* Stats */}
+            <div className="grid grid-cols-3 gap-4 mt-16 max-w-2xl mx-auto">
+              <StatCard value="10K+" label="Active Learners" icon={<Users className="w-5 h-5 text-indigo-400" />} />
+              <StatCard value="500+" label="Courses Created" icon={<BookOpen className="w-5 h-5 text-indigo-400" />} />
+              <StatCard value="95%" label="Success Rate" icon={<TrendingUp className="w-5 h-5 text-indigo-400" />} />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================
+          FEATURES SECTION
+          ============================================ */}
+      <section id="features" className="relative py-20 md:py-32">
+        <div className="container-responsive">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
+              Everything You Need to Master Any Skill
+            </h2>
+            <p className="text-xl text-gray-400 max-w-2xl mx-auto">
+              Powerful features designed to accelerate your learning journey
+            </p>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
+            {features.map((feature, index) => (
+              <FeatureCard key={index} {...feature} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================
+          HOW IT WORKS SECTION
+          ============================================ */}
+      <section id="how-it-works" className="relative py-20 md:py-32 bg-gradient-to-b from-transparent via-indigo-950/20 to-transparent">
+        <div className="container-responsive">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
+              How It Works
+            </h2>
+            <p className="text-xl text-gray-400 max-w-2xl mx-auto">
+              Three simple steps to start your learning journey
+            </p>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            {steps.map((step, index) => (
+              <div key={index} className="relative">
+                <div className="text-center p-8 rounded-2xl bg-white/5 backdrop-blur-sm border border-white/10 hover:border-indigo-500/50 transition-all duration-300 hover-lift">
+                  <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-br from-indigo-500 to-purple-500 text-white text-2xl font-bold mb-6">
+                    {step.number}
+                  </div>
+                  <h3 className="text-2xl font-semibold text-white mb-3">{step.title}</h3>
+                  <p className="text-gray-400 leading-relaxed">{step.description}</p>
+                </div>
+                
+                {/* Connector Arrow */}
+                {index < steps.length - 1 && (
+                  <div className="hidden md:block absolute top-1/2 -right-4 transform -translate-y-1/2 z-10">
+                    <ChevronRight className="w-8 h-8 text-indigo-500/50" />
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================
+          CTA SECTION
+          ============================================ */}
+      <section className="relative py-20 md:py-32">
+        <div className="container-responsive">
+          <div className="max-w-4xl mx-auto text-center p-12 md:p-16 rounded-3xl bg-gradient-to-br from-indigo-600/20 to-purple-600/20 backdrop-blur-sm border border-indigo-500/20">
+            <Bot className="w-16 h-16 text-indigo-400 mx-auto mb-6" />
+            <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
+              Ready to Transform Your Learning?
+            </h2>
+            <p className="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
+              Join thousands of learners who are mastering new skills with AI-powered courses
+            </p>
+            <Link href="/workspace">
+              <button className="group px-10 py-5 bg-white text-slate-900 font-bold rounded-full transition-all duration-300 hover-scale flex items-center gap-2 mx-auto shadow-xl">
+                Get Started Now
+                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              </button>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================
+          FOOTER
+          ============================================ */}
+      <footer className="relative border-t border-white/10 py-12">
+        <div className="container-responsive">
+          <div className="flex flex-col md:flex-row justify-between items-center gap-6">
+            <div className="text-center md:text-left">
+              <p className="text-gray-400">&copy; {new Date().getFullYear()} Course AI. All rights reserved.</p>
+              <p className="text-sm text-gray-500 mt-1">Powered by cutting-edge AI technology</p>
+            </div>
+            <div className="flex gap-8">
+              <Link href="#" className="text-gray-400 hover:text-white transition-colors text-sm">
+                About
+              </Link>
+              <Link href="#" className="text-gray-400 hover:text-white transition-colors text-sm">
+                Contact
+              </Link>
+              <Link href="#" className="text-gray-400 hover:text-white transition-colors text-sm">
+                Privacy
+              </Link>
+              <Link href="#" className="text-gray-400 hover:text-white transition-colors text-sm">
+                Terms
+              </Link>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}

@@ -18,14 +18,22 @@ export const coursesTable = pgTable("courses", {
   level: varchar().notNull(),
   category: varchar(),
   courseJson: json(),
-  courseContent:json().default({}),
+  courseContent: json().default({}),
   userEmail: varchar('userEmail').references(() => usersTable.email).notNull(),
 });
 
 
-export const enrollCourseTable=pgTable("enrollCourse",{
-  id:integer().primaryKey().generatedAlwaysAsIdentity(),
-  cid:varchar('cid').references(()=> coursesTable.cid),
-  userEmail:varchar('userEmail').references(()=> usersTable.email).notNull(),
-  completedChapters:json()
-}) 
+export const enrollCourseTable = pgTable("enrollCourse", {
+  id: integer().primaryKey().generatedAlwaysAsIdentity(),
+  cid: varchar('cid').references(() => coursesTable.cid),
+  userEmail: varchar('userEmail').references(() => usersTable.email).notNull(),
+  completedChapters: json()
+})
+
+export const chatHistoryTable = pgTable("chatHistory", {
+  id: integer().primaryKey().generatedAlwaysAsIdentity(),
+  courseId: varchar("courseId").references(() => coursesTable.cid).notNull(),
+  topic: varchar("topic").notNull(),
+  userEmail: varchar("userEmail").references(() => usersTable.email).notNull(),
+  messages: json("messages").default([]).notNull(), // Array of {role, content}
+});

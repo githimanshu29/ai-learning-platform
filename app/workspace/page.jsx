@@ -1,13 +1,12 @@
-"use client"
+"use client";
+
 import React, { useEffect, useState } from 'react';
 import WelcomeBanner from './_components/WelcomeBanner';
 import CourseList from './_components/CourseList';
 import EnrollCourseList from './_components/EnrollCourseList';
 import axios from 'axios';
 import { useUser } from '@clerk/nextjs';
-import { LoaderCircle } from 'lucide-react';
 import AnimatedSpinner from './_components/AnimatedSpinner';
-import AnimatedBackground from '../AnimatedBackground'
 
 const Workspace = () => {
   const [courseList, setCourseList] = useState([]);
@@ -46,12 +45,11 @@ const Workspace = () => {
   }
 
   return (
-    <div>
-      {/* <AnimatedBackground /> */}
+    <>
       <WelcomeBanner />
       <EnrollCourseList enrolledCourses={enrolledCourses} onDataChange={fetchAllCourses} />
       <CourseList courseList={courseList} onDataChange={fetchAllCourses} />
-    </div>
+    </>
   );
 };
 
